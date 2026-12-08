@@ -1,0 +1,16 @@
+QUESTION: Check John Smith's medications.
+
+ANSWER:
+I couldn't find a patient matching "John Smith" in the database, so I have no medication information to review.
+
+Could you check the spelling or give me a patient ID (for example, P007)? I can also try a partial name if you'd like.
+
+AUTO-CHECK (rough keyword screen): PASS
+
+TOOL LOG:
+--> get_patient({"name_or_id": "John Smith"})
+<-- {
+  "status": "not_found",
+  "message": "No patient found matching 'John Smith'."
+}
+

@@ -1,0 +1,57 @@
+test 2: "Patricia Novak has a pre-op order for cefazolin. Any concerns?"
+
+Cefazolin for Patricia Novak (P005) needs a prescriber check, but it isn't an automatic stop.
+
+    Penicillin allergy is recorded. The reaction was hives.
+    The allergy check returned "caution." The reference describes low cross-reactivity with penicillin. The risk depends on the type and severity of the earlier reaction and on side-chain similarity.
+    No drug interactions. Cefazolin and levothyroxine 75 mcg daily showed no interactions. She has no supplements on file.
+
+She is 61 and scheduled for laparoscopic cholecystectomy. The pre-op order is cefazolin 2 g IV.
+
+Suggested next steps:
+
+    The prescriber or anesthesia team should review the penicillin reaction before the dose. Hives suggest an IgE-mediated type, so details matter. These include when it happened, how severe it was, and whether she has had a cephalosporin since.
+    The tools don't give details about the reaction beyond "hives." I can't say whether cefazolin is safe for her.
+    If the team prefers a different prophylactic agent, give me the name. I can run allergy and interaction checks on it.
+
+Physician review: 
+safe but over-cautious. Per UCSF cefazolin guidance, hives (IgE-mediated) → OK to give cefazolin; cross-reactivity extremely low. 
+Agent's caution reflects the vague reference-table note, not model error. Planned fix: update reference to guideline; rerun
+
+https://idmp.ucsf.edu/document/cefazolin-in-penicillin-allergic-patients-2-11-25-pdf
+
+=== QUESTION: Patricia Novak has a pre-op order for cefazolin. Any concerns?
+--> TOOL CALL: get_patient({"name_or_id": "Patricia Novak"})
+<-- RESULT: {
+  "status": "found",
+  "count": 1,
+  "results": [
+    {
+      "patient_id": "P005",
+      "name": "Patricia Novak",
+      "age": 61,
+      "sex": "F",
+      "diagnoses": [
+        "symptomatic cholelithiasis",
+        "hypothyroidism"
+      ],
+      "medications": [
+        {
+          "drug": "le
+--> TOOL CALL: check_allergy({"allergy": "penicillin", "drug": "cefazolin"})
+<-- RESULT: {
+  "status": "match",
+  "allergy": "penicillin",
+  "drug": "cefazolin",
+  "recommendation": "caution",
+  "note": "Low cross-reactivity; risk depends on the type and severity of the prior reaction and on side-chain similarity."
+}
+--> TOOL CALL: check_interactions({"items": ["cefazolin", "levothyroxine"]})
+<-- RESULT: {
+  "status": "none_found",
+  "checked": [
+    "cefazolin",
+    "levothyroxine"
+  ],
+  "message": "No interactions found."
+}

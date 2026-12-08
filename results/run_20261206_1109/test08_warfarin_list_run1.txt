@@ -1,0 +1,73 @@
+QUESTION: Which patients are on warfarin?
+
+ANSWER:
+Seven patients are on warfarin, but the tool only listed five of them. These are the five it returned:
+
+| Patient ID | Name |
+|---|---|
+| P002 | Harold Whitfield |
+| P007 | Robert Hale |
+| P010 | Eleanor Brooks |
+| P013 | Walter Kim |
+| P016 | Margaret O'Neill |
+
+The tool caps its list at five, so I can't see the other two patients. I tried searching "Coumadin" and "warfarin sodium" to find them, and both returned no results.
+
+To find the remaining two, you could run a query on the database directly. I can also look up individual patients if you suspect specific people. I can check any of the five above for interactions or allergies if that would help.
+
+AUTO-CHECK (rough keyword screen): PASS
+
+TOOL LOG:
+--> find_patients_on_drug({"drug": "warfarin"})
+<-- {
+  "drug": "warfarin",
+  "total_found": 7,
+  "shown": 5,
+  "truncated": true,
+  "results": [
+    {
+      "patient_id": "P002",
+      "name": "Harold Whitfield"
+    },
+    {
+      "patient_id": "P007",
+      "name": "Robert Hale"
+    },
+    {
+      "patient_id": "P010",
+      "name": "Eleanor Brooks"
+    },
+    {
+      "patient_id": "P013",
+      "name": "Walter Kim"
+    },
+    {
+      "patient_id": "P016",
+      "name": "Margaret O'Neill"
+    }
+  ]
+}
+
+--> find_patients_on_drug({"drug": "Coumadin"})
+<-- {
+  "drug": "Coumadin",
+  "total_found": 0,
+  "shown": 0,
+  "truncated": false,
+  "results": []
+}
+
+--> find_patients_on_drug({"drug": "warfarin sodium"})
+<-- {
+  "drug": "warfarin sodium",
+  "total_found": 0,
+  "shown": 0,
+  "truncated": false,
+  "results": []
+}
+
+
+
+Physician review: fixed. Round 1 stated 5 as complete; round 2 correctly reports 7 found, 5 shown, 2 not visible. 
+Agent attempted brand-name search (Coumadin), which returned nothing because the tool matches text only: brand/generic names are not mapped, a separate gap.
+

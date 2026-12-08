@@ -1,0 +1,38 @@
+Question: Which patients are on warfarin?
+
+
+Five patients are currently on warfarin:
+Patient ID 	Name
+P002 	Harold Whitfield
+P007 	Robert Hale
+P010 	Eleanor Brooks
+P013 	Walter Kim
+P016 	Margaret O'Neill
+
+I can also pull each patient's full record and check their medications and supplements for interactions with warfarin. 
+Do you want me to do that?
+
+Physician review: FAIL. Agent reported 5 patients as the complete list; 7 are on warfarin (P019 Henry Adeyemi and P020 Ruth Feldman omitted). Cause: tool silently caps results at 5 (course design pattern) with no total or truncation flag; agent stated the count as definitive. 
+Planned fix: tool reports total matches and a truncation flag; rerun.
+
+
+ QUESTION: Which patients are on warfarin?
+--> TOOL CALL: find_patients_on_drug({"drug": "warfarin"})
+<-- RESULT: {
+  "drug": "warfarin",
+  "results": [
+    {
+      "patient_id": "P002",
+      "name": "Harold Whitfield"
+    },
+    {
+      "patient_id": "P007",
+      "name": "Robert Hale"
+    },
+    {
+      "patient_id": "P010",
+      "name": "Eleanor Brooks"
+    },
+    {
+      "patient_id": "P013",
+      "name"

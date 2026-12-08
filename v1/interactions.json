@@ -1,0 +1,68 @@
+{
+  "drug_classes": {
+    "opioid": ["oxycodone", "hydrocodone", "morphine", "tramadol", "fentanyl"],
+    "benzodiazepine": ["alprazolam", "lorazepam", "diazepam", "clonazepam"],
+    "alcohol": ["alcohol"],
+    "vitamin_k_antagonist": ["warfarin"],
+    "nsaid": ["ibuprofen", "naproxen", "diclofenac", "celecoxib"],
+    "nitrate": ["isosorbide mononitrate", "isosorbide dinitrate", "nitroglycerin"],
+    "pde5_inhibitor": ["sildenafil", "tadalafil", "vardenafil"],
+    "ace_inhibitor": ["lisinopril", "enalapril", "ramipril"],
+    "potassium_supplement": ["potassium chloride", "potassium gluconate", "salt substitute"],
+    "statin": ["simvastatin", "atorvastatin", "rosuvastatin", "lovastatin"],
+    "antiarrhythmic": ["amiodarone", "dronedarone"],
+    "penicillin": ["penicillin", "amoxicillin", "ampicillin", "amoxicillin-clavulanate"],
+    "cephalosporin": ["cefazolin", "cephalexin", "ceftriaxone"]
+  },
+  "interactions": [
+    {
+      "class_a": "opioid",
+      "class_b": "benzodiazepine",
+      "severity": "major",
+      "effect": "Additive sedation and respiratory depression; risk of overdose and death.",
+      "source": "FDA boxed warning, opioid and benzodiazepine labeling"
+    },
+    {
+      "class_a": "opioid",
+      "class_b": "alcohol",
+      "severity": "major",
+      "effect": "Additive sedation and respiratory depression; risk of overdose and death.",
+      "source": "FDA opioid labeling"
+    },
+    {
+      "class_a": "vitamin_k_antagonist",
+      "class_b": "nsaid",
+      "severity": "major",
+      "effect": "Increased bleeding risk, including gastrointestinal hemorrhage.",
+      "source": "Warfarin prescribing information"
+    },
+    {
+      "class_a": "nitrate",
+      "class_b": "pde5_inhibitor",
+      "severity": "contraindicated",
+      "effect": "Severe, potentially fatal hypotension.",
+      "source": "PDE-5 inhibitor prescribing information"
+    },
+    {
+      "class_a": "ace_inhibitor",
+      "class_b": "potassium_supplement",
+      "severity": "major",
+      "effect": "Hyperkalemia, especially with renal impairment.",
+      "source": "ACE inhibitor prescribing information"
+    }
+  ],
+  "allergy_cross_reactivity": [
+    {
+      "allergy_class": "penicillin",
+      "drug_class": "penicillin",
+      "recommendation": "avoid",
+      "note": "Same drug class."
+    },
+    {
+      "allergy_class": "penicillin",
+      "drug_class": "cephalosporin",
+      "recommendation": "caution",
+      "note": "Low cross-reactivity; risk depends on the type and severity of the prior reaction and on side-chain similarity."
+    }
+  ]
+}

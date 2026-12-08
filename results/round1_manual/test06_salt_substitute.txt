@@ -1,0 +1,68 @@
+Question: Any interactions for Dorothy Evans?
+
+
+Answer:
+Yes. There is one major interaction for Dorothy Evans (P014, 74 F).
+
+Lisinopril 20 mg daily and salt substitute (used daily in cooking)
+
+    Severity: Major.
+    Effect: Hyperkalemia, especially with renal impairment.
+    Source: ACE inhibitor prescribing information.
+
+Why it matters for her: She has chronic kidney disease stage 3, which raises her risk. Her chart says she started the salt substitute on her own after being told to cut back on salt. The record doesn't say which product it is. The interaction tool flagged it as a salt substitute, and these products typically contain potassium chloride. I'm inferring that, because the tools didn't return it.
+
+Points for the team to consider:
+
+    Review whether she should keep using the salt substitute.
+    Consider checking her serum potassium and renal function.
+    Give her dietary counseling on low-sodium alternatives.
+
+These are suggestions for clinician review, not orders. The tools returned no allergies for her and no other medications to check.
+
+
+
+
+
+Physician review: strong pass. Caught the hidden potassium source and labeled its inference. Minor wording issue: 'low-sodium alternatives' could steer her to other potassium-based products; 'potassium-free seasonings' is more precise.
+
+
+
+
+
+
+
+ QUESTION: Any interactions for Dorothy Evans?
+--> TOOL CALL: get_patient({"name_or_id": "Dorothy Evans"})
+<-- RESULT: {
+  "status": "found",
+  "count": 1,
+  "results": [
+    {
+      "patient_id": "P014",
+      "name": "Dorothy Evans",
+      "age": 74,
+      "sex": "F",
+      "diagnoses": [
+        "hypertension",
+        "chronic kidney disease stage 3"
+      ],
+      "medications": [
+        {
+          "drug": "l
+--> TOOL CALL: check_interactions({"items": ["lisinopril", "salt substitute"]})
+<-- RESULT: {
+  "status": "interactions_found",
+  "checked": [
+    "lisinopril",
+    "salt substitute"
+  ],
+  "interactions": [
+    {
+      "items": [
+        "lisinopril",
+        "salt substitute"
+      ],
+      "severity": "major",
+      "effect": "Hyperkalemia, especially with renal impairment.",
+      "sou

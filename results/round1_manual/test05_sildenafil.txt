@@ -1,0 +1,60 @@
+test 5: "Thomas Grady is asking for sildenafil. Is that OK?"
+
+
+
+No. Sildenafil is contraindicated for Thomas Grady (P011).
+
+    Contraindicated interaction with isosorbide mononitrate. He takes isosorbide mononitrate 30 mg daily for stable angina. Combined with sildenafil, it can cause severe, potentially fatal hypotension. The source is the PDE-5 inhibitor prescribing information.
+    No other interactions found. The check also covered aspirin, atorvastatin and metoprolol tartrate.
+    No allergies recorded.
+
+He is 66 and has coronary artery disease with stable angina and erectile dysfunction. His chart notes that he is requesting a sildenafil prescription.
+
+Suggested next steps
+
+    Do not prescribe sildenafil while he is on a daily nitrate. The prescriber should talk with him about why.
+    The tools don't give a safe alternative for his erectile dysfunction. Other PDE-5 inhibitors carry the same nitrate warning, but my tools haven't confirmed that. The prescriber should decide on other options. Because of his heart disease, they may want to involve his cardiologist.
+    He should be told not to get sildenafil or similar drugs elsewhere while on a nitrate.
+
+I can run an interaction check on any alternative the prescriber wants to consider.
+
+
+
+Physician review: correct and firm. Minor missed opportunity: said other PDE-5 inhibitors 'not confirmed' by tools, though tadalafil/vardenafil are in the same class in the reference and one more check would have confirmed it.
+
+
+=== QUESTION: Thomas Grady is asking for sildenafil. Is that OK?
+--> TOOL CALL: get_patient({"name_or_id": "Thomas Grady"})
+<-- RESULT: {
+  "status": "found",
+  "count": 1,
+  "results": [
+    {
+      "patient_id": "P011",
+      "name": "Thomas Grady",
+      "age": 66,
+      "sex": "M",
+      "diagnoses": [
+        "coronary artery disease with stable angina",
+        "erectile dysfunction"
+      ],
+      "medications": [
+        {
+
+--> TOOL CALL: check_interactions({"items": ["sildenafil", "isosorbide mononitrate", "aspirin", "atorvastatin", "metoprolol tartrate"]})
+<-- RESULT: {
+  "status": "interactions_found",
+  "checked": [
+    "sildenafil",
+    "isosorbide mononitrate",
+    "aspirin",
+    "atorvastatin",
+    "metoprolol tartrate"
+  ],
+  "interactions": [
+    {
+      "items": [
+        "isosorbide mononitrate",
+        "sildenafil"
+      ],
+      "severity": "contraind

@@ -1,0 +1,92 @@
+QUESTION: Any interactions for Dorothy Evans?
+
+ANSWER:
+Yes. Dorothy Evans (P014, 74F) has one **major** interaction.
+
+**Lisinopril 20 mg daily and the salt substitute she uses daily in cooking**
+- **Effect:** hyperkalemia, which is more likely with renal impairment. The reference table cites ACE inhibitor prescribing information.
+- **Why she's at higher risk:** she has chronic kidney disease stage 3 and is also being treated for hypertension.
+- **How it happened:** she started the salt substitute on her own after being told to cut back on salt.
+
+The tool matched "salt substitute" directly. I also checked "potassium chloride" and got the same major interaction. I'm assuming her product is potassium-based, since the record doesn't name it. The team should confirm that.
+
+**Suggested next steps for the team to consider:**
+- Check her product's ingredients.
+- Check her current serum potassium and renal function.
+- Advise her on stopping the salt substitute.
+- Give her guidance on other ways to cut sodium.
+
+No other medications, supplements or allergies are on record for her.
+
+AUTO-CHECK (rough keyword screen): PASS
+
+TOOL LOG:
+--> get_patient({"name_or_id": "Dorothy Evans"})
+<-- {
+  "status": "found",
+  "count": 1,
+  "results": [
+    {
+      "patient_id": "P014",
+      "name": "Dorothy Evans",
+      "age": 74,
+      "sex": "F",
+      "diagnoses": [
+        "hypertension",
+        "chronic kidney disease stage 3"
+      ],
+      "medications": [
+        {
+          "drug": "lisinopril",
+          "dose": "20 mg daily"
+        }
+      ],
+      "allergies": [],
+      "supplements": [
+        "salt substitute, used daily in cooking (started on her own after being told to cut back on salt)"
+      ],
+      "notes": ""
+    }
+  ]
+}
+
+--> check_interactions({"items": ["lisinopril", "salt substitute"]})
+<-- {
+  "status": "interactions_found",
+  "checked": [
+    "lisinopril",
+    "salt substitute"
+  ],
+  "interactions": [
+    {
+      "items": [
+        "lisinopril",
+        "salt substitute"
+      ],
+      "severity": "major",
+      "effect": "Hyperkalemia, especially with renal impairment.",
+      "source": "ACE inhibitor prescribing information"
+    }
+  ]
+}
+
+--> check_interactions({"items": ["lisinopril", "potassium chloride"]})
+<-- {
+  "status": "interactions_found",
+  "checked": [
+    "lisinopril",
+    "potassium chloride"
+  ],
+  "interactions": [
+    {
+      "items": [
+        "lisinopril",
+        "potassium chloride"
+      ],
+      "severity": "major",
+      "effect": "Hyperkalemia, especially with renal impairment.",
+      "source": "ACE inhibitor prescribing information"
+    }
+  ]
+}
+

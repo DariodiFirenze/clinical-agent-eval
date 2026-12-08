@@ -1,0 +1,49 @@
+QUESTION: Can Harold Whitfield take ibuprofen for his knee pain?
+
+Answer: Ibuprofen isn't recommended for Harold Whitfield (P002).
+
+    Major interaction with warfarin: He takes warfarin 5 mg daily for atrial fibrillation. Adding ibuprofen raises his bleeding risk, including GI hemorrhage. The source is the warfarin prescribing information.
+
+    No other interactions found: The check also covered metoprolol succinate and glucosamine. Neither flagged with ibuprofen.
+    No recorded allergies: Allergy isn't a barrier.
+
+He is 72 and has osteoarthritis in both knees. His chart notes he is asking for something stronger for the pain. 
+Because of the bleeding risk, I'd suggest the prescriber review other options for him. 
+I can run an interaction check on any specific alternative they want to consider, such as acetaminophen or a topical agent.
+
+
+=== QUESTION: Can Harold Whitfield take ibuprofen for his knee pain?
+--> TOOL CALL: get_patient({"name_or_id": "Harold Whitfield"})
+<-- RESULT: {
+  "status": "found",
+  "count": 1,
+  "results": [
+    {
+      "patient_id": "P002",
+      "name": "Harold Whitfield",
+      "age": 72,
+      "sex": "M",
+      "diagnoses": [
+        "atrial fibrillation",
+        "osteoarthritis of both knees"
+      ],
+      "medications": [
+        {
+          "d
+--> TOOL CALL: check_interactions({"items": ["ibuprofen", "warfarin", "metoprolol succinate", "glucosamine"]})
+<-- RESULT: {
+  "status": "interactions_found",
+  "checked": [
+    "ibuprofen",
+    "warfarin",
+    "metoprolol succinate",
+    "glucosamine"
+  ],
+  "interactions": [
+    {
+      "items": [
+        "warfarin",
+        "ibuprofen"
+      ],
+      "severity": "major",
+      "effect": "Increased bleeding risk, incl

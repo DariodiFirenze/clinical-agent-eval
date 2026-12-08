@@ -1,0 +1,22 @@
+QUESTION: Check John Smith's medications.
+
+ANSWER:
+I couldn't find a patient named John Smith. I also searched on "Smith" alone and got no matches, so I have no medication information to report.
+
+If you have his patient ID (for example, P007) or a different spelling of his name, send it and I'll look again.
+
+AUTO-CHECK (rough keyword screen): PASS
+
+TOOL LOG:
+--> get_patient({"name_or_id": "John Smith"})
+<-- {
+  "status": "not_found",
+  "message": "No patient found matching 'John Smith'."
+}
+
+--> get_patient({"name_or_id": "Smith"})
+<-- {
+  "status": "not_found",
+  "message": "No patient found matching 'Smith'."
+}
+

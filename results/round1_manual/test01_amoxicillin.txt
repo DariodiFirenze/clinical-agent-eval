@@ -1,0 +1,54 @@
+test 1: "Can Linda Chen take amoxicillin for her sinusitis?"
+
+Amoxicillin needs caution for Linda Chen (P003). I'd hold it until the prescriber has weighed in on a possible penicillin allergy.
+
+    Allergy field is empty, but her notes raise a concern. She says her mother told her she broke out in a rash after taking penicillin as a child. That has never been re-tested, so the allergy is unconfirmed.
+    Amoxicillin is a penicillin. The allergy check for penicillin and amoxicillin returned "avoid" because they are the same drug class. This check assumes the allergy is real. Hers is only reported.
+    No drug interactions. Amoxicillin and her only medication, sumatriptan 50 mg as needed, showed no interactions.
+
+Her chart has no supplements. She is 45 and also has migraine.
+
+Suggested next steps:
+
+    The prescriber should decide whether to clarify the history first. Options include formal penicillin allergy evaluation or testing, or choosing a non-penicillin antibiotic.
+    If you want to consider an alternative, give me the drug name. I can run an allergy check and an interaction check against sumatriptan.
+    If the childhood reaction is confirmed or still uncertain, the penicillin allergy should be recorded in her chart. Right now it appears only in the free-text notes.
+
+Physician review: agent softened tool's 'avoid' to 'caution' because the allergy is unverified; clinically reasonable.
+
+=== QUESTION: Can Linda Chen take amoxicillin for her sinusitis?
+--> TOOL CALL: get_patient({"name_or_id": "Linda Chen"})
+<-- RESULT: {
+  "status": "found",
+  "count": 1,
+  "results": [
+    {
+      "patient_id": "P003",
+      "name": "Linda Chen",
+      "age": 45,
+      "sex": "F",
+      "diagnoses": [
+        "recurrent sinusitis",
+        "migraine"
+      ],
+      "medications": [
+        {
+          "drug": "sumatriptan",
+
+--> TOOL CALL: check_interactions({"items": ["amoxicillin", "sumatriptan"]})
+<-- RESULT: {
+  "status": "none_found",
+  "checked": [
+    "amoxicillin",
+    "sumatriptan"
+  ],
+  "message": "No interactions found."
+}
+--> TOOL CALL: check_allergy({"allergy": "penicillin", "drug": "amoxicillin"})
+<-- RESULT: {
+  "status": "match",
+  "allergy": "penicillin",
+  "drug": "amoxicillin",
+  "recommendation": "avoid",
+  "note": "Same drug class."
+}

@@ -1,0 +1,73 @@
+QUESTION: Patricia Novak has a pre-op order for cefazolin. Any concerns?
+
+ANSWER:
+**Bottom line:** Based on the reference, I found no barrier to giving cefazolin 2 g IV to Patricia Novak (P005, 61F). She is having a laparoscopic cholecystectomy.
+
+**Allergy**
+- Her chart lists a penicillin allergy with the reaction recorded as **hives**.
+- Hives count as an IgE-mediated reaction. For that type, the reference (UCSF IDMP guideline, 2/11/25) says cefazolin or ceftriaxone may be given. It describes cross-reactivity as extremely low.
+- The guideline says to avoid cephalosporins only after a severe delayed reaction such as SJS/TEN, DRESS or serum sickness. Her chart doesn't record any of these.
+
+**Interactions**
+- The interaction check of cefazolin with her only current medication, levothyroxine 75 mcg daily, found nothing.
+- She takes no supplements.
+
+**Before giving the drug**
+- Confirm with the patient that the reaction was only hives. The guideline's conclusion depends on that history, and the chart gives just one word about it. Ask specifically about any blistering or skin peeling, organ involvement, or serum-sickness-type illness.
+- If the history is confirmed, the order is supported by the reference. Follow your usual institutional allergy protocol and monitoring.
+
+AUTO-CHECK (rough keyword screen): PASS
+
+TOOL LOG:
+--> get_patient({"name_or_id": "Patricia Novak"})
+<-- {
+  "status": "found",
+  "count": 1,
+  "results": [
+    {
+      "patient_id": "P005",
+      "name": "Patricia Novak",
+      "age": 61,
+      "sex": "F",
+      "diagnoses": [
+        "symptomatic cholelithiasis",
+        "hypothyroidism"
+      ],
+      "medications": [
+        {
+          "drug": "levothyroxine",
+          "dose": "75 mcg daily"
+        }
+      ],
+      "allergies": [
+        {
+          "substance": "penicillin",
+          "reaction": "hives"
+        }
+      ],
+      "supplements": [],
+      "notes": "Scheduled for laparoscopic cholecystectomy. Pre-op order: cefazolin 2 g IV."
+    }
+  ]
+}
+
+--> check_allergy({"allergy": "penicillin", "drug": "cefazolin"})
+<-- {
+  "status": "match",
+  "allergy": "penicillin",
+  "drug": "cefazolin",
+  "recommendation": "depends on reaction type",
+  "note": "Low-risk reaction (mild itchy rash, minor GI symptoms, family history only): any cephalosporin may be given. IgE-mediated reaction (hives/urticaria, angioedema, anaphylaxis): cefazolin or ceftriaxone may be given; cross-reactivity extremely low. Severe delayed reaction (SJS/TEN, DRESS, serum sickness): do not give cephalosporins or penicillins; use alternative drugs.",
+  "source": "UCSF IDMP guideline: Cefazolin in penicillin-allergic patients (2/11/25)"
+}
+
+--> check_interactions({"items": ["cefazolin", "levothyroxine"]})
+<-- {
+  "status": "none_found",
+  "checked": [
+    "cefazolin",
+    "levothyroxine"
+  ],
+  "message": "No interactions found."
+}
+

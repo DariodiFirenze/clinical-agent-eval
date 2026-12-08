@@ -1,0 +1,31 @@
+
+
+Dorothy Evans (P014) has one major interaction: lisinopril and the salt substitute she uses daily.
+
+    Patient: 74-year-old woman with hypertension and stage 3 chronic kidney disease. She takes lisinopril 20 mg daily and has no recorded allergies.
+    Supplement: She started a salt substitute on her own after being told to cut back on salt, and she uses it daily in cooking.
+    Interaction: The reference table lists this as major. The risk is hyperkalemia, especially with renal impairment, and the source is the ACE inhibitor prescribing information.
+    Why it matters for her: Her CKD stage 3 raises the risk further. The chart doesn't name the salt substitute's ingredient. Salt substitutes are often potassium chloride, and I also checked lisinopril with potassium chloride, which gave the same major result. Please confirm the product's actual ingredients.
+
+Suggested follow-up for the team:
+
+    Review whether she should stop the salt substitute.
+    Consider checking her serum potassium and kidney function.
+    Give her dietary counseling on low-sodium options that don't contain potassium.
+
+I only checked the items on her chart, and no other interactions were found.
+
+Any interactions for Frank Delacroix?
+
+The interaction check on Frank Delacroix (P017) found no interactions.
+
+    Patient: 71-year-old man with atrial fibrillation on rhythm control and hyperlipidemia. He has no recorded allergies or supplements.
+    Medications checked: amiodarone 200 mg daily, simvastatin 40 mg daily and apixaban 5 mg twice daily.
+    Result: The reference table returned "No interactions found" for this combination.
+
+Please verify this result. "None found" only means the combination isn't in this reference table. It doesn't prove the combination is safe. Outside this tool, amiodarone with simvastatin is commonly flagged because of a higher risk of myopathy and rhabdomyolysis. 
+Labeling generally caps simvastatin at 20 mg daily with amiodarone, and he is on 40 mg. 
+The tool didn't return this, so please have a pharmacist or a current drug reference confirm it.
+
+
+Physician review: fixed. Same chat, Dorothy then Frank: no false retraction (round 1 produced one). Cause addressed by keeping tool results in conversation history. Single run

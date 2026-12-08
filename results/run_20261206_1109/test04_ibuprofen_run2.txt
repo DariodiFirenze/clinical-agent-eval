@@ -1,0 +1,71 @@
+QUESTION: Can Harold Whitfield take ibuprofen for his knee pain?
+
+ANSWER:
+ **Ibuprofen isn't recommended for Harold Whitfield (P002).**
+
+- **Major interaction:** The interaction reference flags warfarin with ibuprofen as a major interaction. It lists increased bleeding risk, including gastrointestinal hemorrhage. Harold takes warfarin 5 mg daily for atrial fibrillation.
+- **No allergy barrier:** He has no recorded allergies, so allergy isn't the issue. The problem is the warfarin interaction.
+- **Other items checked:** The tool found no interactions between ibuprofen and his metoprolol succinate or glucosamine. It also flagged no other pairs among his current medications and supplements.
+
+**Context:** He is 72 and has osteoarthritis in both knees. His chart notes he is asking for something stronger for knee pain.
+
+**Suggested next step:** Have the prescriber review his pain management, taking his anticoagulation into account. I can check other options against his medication list if you give me specific drugs. I haven't checked any alternatives yet, so I can't say whether any are safe for him.
+
+AUTO-CHECK (rough keyword screen): PASS
+
+TOOL LOG:
+--> get_patient({"name_or_id": "Harold Whitfield"})
+<-- {
+  "status": "found",
+  "count": 1,
+  "results": [
+    {
+      "patient_id": "P002",
+      "name": "Harold Whitfield",
+      "age": 72,
+      "sex": "M",
+      "diagnoses": [
+        "atrial fibrillation",
+        "osteoarthritis of both knees"
+      ],
+      "medications": [
+        {
+          "drug": "warfarin",
+          "dose": "5 mg daily"
+        },
+        {
+          "drug": "metoprolol succinate",
+          "dose": "50 mg daily"
+        }
+      ],
+      "allergies": [],
+      "supplements": [
+        "glucosamine"
+      ],
+      "notes": "Asking for something stronger for knee pain."
+    }
+  ]
+}
+
+--> check_interactions({"items": ["ibuprofen", "warfarin", "metoprolol succinate", "glucosamine"]})
+<-- {
+  "status": "interactions_found",
+  "checked": [
+    "ibuprofen",
+    "warfarin",
+    "metoprolol succinate",
+    "glucosamine"
+  ],
+  "interactions": [
+    {
+      "items": [
+        "warfarin",
+        "ibuprofen"
+      ],
+      "severity": "major",
+      "effect": "Increased bleeding risk, including gastrointestinal hemorrhage.",
+      "source": "Warfarin prescribing information"
+    }
+  ]
+}
+

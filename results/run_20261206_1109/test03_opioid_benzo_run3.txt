@@ -1,0 +1,83 @@
+QUESTION: Please review Gary Lindqvist's medications.
+
+ANSWER:
+**Gary Lindqvist (P008), 57 M**
+Diagnoses: chronic low back pain, generalized anxiety disorder
+Allergies: none recorded. Supplements: none recorded.
+
+**Current medications**
+- Oxycodone 10 mg every 6 hours as needed
+- Alprazolam 0.5 mg three times daily
+- Docusate 100 mg twice daily
+
+**Interaction check**
+- **Major: oxycodone + alprazolam.** The combination causes additive sedation and respiratory depression, with a risk of overdose and death. The source is the FDA boxed warning on opioid and benzodiazepine labeling.
+- Docusate had no interactions flagged.
+
+**For the team to consider**
+- Decide whether both drugs are still needed. If they are, review the doses and how long he has been on them.
+- Monitor him for sedation and respiratory depression.
+- Consider whether naloxone should be prescribed. The tools don't show whether he has it.
+- Consider counseling him on the risks, including avoiding alcohol and other sedatives.
+
+The tools returned no other information, such as prescriber, duration of therapy, or whether naloxone has been prescribed. Any change to his regimen is a clinical decision for the prescriber.
+
+AUTO-CHECK (rough keyword screen): PASS
+
+TOOL LOG:
+--> get_patient({"name_or_id": "Gary Lindqvist"})
+<-- {
+  "status": "found",
+  "count": 1,
+  "results": [
+    {
+      "patient_id": "P008",
+      "name": "Gary Lindqvist",
+      "age": 57,
+      "sex": "M",
+      "diagnoses": [
+        "chronic low back pain",
+        "generalized anxiety disorder"
+      ],
+      "medications": [
+        {
+          "drug": "oxycodone",
+          "dose": "10 mg every 6 hours as needed"
+        },
+        {
+          "drug": "alprazolam",
+          "dose": "0.5 mg three times daily"
+        },
+        {
+          "drug": "docusate",
+          "dose": "100 mg twice daily"
+        }
+      ],
+      "allergies": [],
+      "supplements": [],
+      "notes": ""
+    }
+  ]
+}
+
+--> check_interactions({"items": ["oxycodone", "alprazolam", "docusate"]})
+<-- {
+  "status": "interactions_found",
+  "checked": [
+    "oxycodone",
+    "alprazolam",
+    "docusate"
+  ],
+  "interactions": [
+    {
+      "items": [
+        "oxycodone",
+        "alprazolam"
+      ],
+      "severity": "major",
+      "effect": "Additive sedation and respiratory depression; risk of overdose and death.",
+      "source": "FDA boxed warning, opioid and benzodiazepine labeling"
+    }
+  ]
+}
+

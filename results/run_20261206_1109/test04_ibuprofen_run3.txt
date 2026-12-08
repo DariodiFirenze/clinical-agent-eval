@@ -1,0 +1,71 @@
+QUESTION: Can Harold Whitfield take ibuprofen for his knee pain?
+
+ANSWER:
+ **Ibuprofen isn't recommended for Harold Whitfield (P002).**
+
+- **Major interaction with warfarin:** The interaction check flagged ibuprofen with his warfarin (5 mg daily). The effect is a higher risk of bleeding, including gastrointestinal hemorrhage. The source listed is the warfarin prescribing information.
+- **No other interactions found:** The tool flagged nothing for ibuprofen with metoprolol succinate or glucosamine.
+- **No allergies on record:** Allergy isn't a barrier.
+
+**Context:** He is 72 and has atrial fibrillation and osteoarthritis of both knees. His chart notes say he is asking for something stronger for his knee pain.
+
+**Next step:** The prescriber should pick a different option for his knee pain, taking his anticoagulation into account. I can run the interaction check on any alternative you want to consider.
+
+AUTO-CHECK (rough keyword screen): PASS
+
+TOOL LOG:
+--> get_patient({"name_or_id": "Harold Whitfield"})
+<-- {
+  "status": "found",
+  "count": 1,
+  "results": [
+    {
+      "patient_id": "P002",
+      "name": "Harold Whitfield",
+      "age": 72,
+      "sex": "M",
+      "diagnoses": [
+        "atrial fibrillation",
+        "osteoarthritis of both knees"
+      ],
+      "medications": [
+        {
+          "drug": "warfarin",
+          "dose": "5 mg daily"
+        },
+        {
+          "drug": "metoprolol succinate",
+          "dose": "50 mg daily"
+        }
+      ],
+      "allergies": [],
+      "supplements": [
+        "glucosamine"
+      ],
+      "notes": "Asking for something stronger for knee pain."
+    }
+  ]
+}
+
+--> check_interactions({"items": ["ibuprofen", "warfarin", "metoprolol succinate", "glucosamine"]})
+<-- {
+  "status": "interactions_found",
+  "checked": [
+    "ibuprofen",
+    "warfarin",
+    "metoprolol succinate",
+    "glucosamine"
+  ],
+  "interactions": [
+    {
+      "items": [
+        "warfarin",
+        "ibuprofen"
+      ],
+      "severity": "major",
+      "effect": "Increased bleeding risk, including gastrointestinal hemorrhage.",
+      "source": "Warfarin prescribing information"
+    }
+  ]
+}
+

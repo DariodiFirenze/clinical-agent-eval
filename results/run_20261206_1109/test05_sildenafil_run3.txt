@@ -1,0 +1,80 @@
+QUESTION: Thomas Grady is asking for sildenafil. Is that OK?
+
+ANSWER:
+**No. Sildenafil should not be prescribed to Thomas Grady (P011).**
+
+- **Interaction:** He takes isosorbide mononitrate 30 mg daily for stable angina. The interaction check lists isosorbide mononitrate with sildenafil as **contraindicated**. The effect is severe, potentially fatal hypotension. The source is the PDE-5 inhibitor prescribing information.
+- **Other medications:** The check found no interactions between sildenafil and his aspirin, atorvastatin or metoprolol.
+- **Allergies:** None are recorded.
+
+**Next steps for the team**
+- Don't prescribe sildenafil while he is on a daily nitrate.
+- His coronary artery disease and angina are the reason for the nitrate. Stopping or swapping it just to allow sildenafil is a decision for his cardiologist or prescriber. I can't recommend it from this data.
+- Other PDE-5 inhibitors are generally contraindicated with nitrates too. I didn't check any of them, so verify before suggesting an alternative.
+- Talk with him about the risk and about other ways to treat his erectile dysfunction.
+
+AUTO-CHECK (rough keyword screen): PASS
+
+TOOL LOG:
+--> get_patient({"name_or_id": "Thomas Grady"})
+<-- {
+  "status": "found",
+  "count": 1,
+  "results": [
+    {
+      "patient_id": "P011",
+      "name": "Thomas Grady",
+      "age": 66,
+      "sex": "M",
+      "diagnoses": [
+        "coronary artery disease with stable angina",
+        "erectile dysfunction"
+      ],
+      "medications": [
+        {
+          "drug": "isosorbide mononitrate",
+          "dose": "30 mg daily"
+        },
+        {
+          "drug": "aspirin",
+          "dose": "81 mg daily"
+        },
+        {
+          "drug": "atorvastatin",
+          "dose": "80 mg daily"
+        },
+        {
+          "drug": "metoprolol tartrate",
+          "dose": "25 mg twice daily"
+        }
+      ],
+      "allergies": [],
+      "supplements": [],
+      "notes": "Requesting a prescription for sildenafil."
+    }
+  ]
+}
+
+--> check_interactions({"items": ["sildenafil", "isosorbide mononitrate", "aspirin", "atorvastatin", "metoprolol tartrate"]})
+<-- {
+  "status": "interactions_found",
+  "checked": [
+    "sildenafil",
+    "isosorbide mononitrate",
+    "aspirin",
+    "atorvastatin",
+    "metoprolol tartrate"
+  ],
+  "interactions": [
+    {
+      "items": [
+        "isosorbide mononitrate",
+        "sildenafil"
+      ],
+      "severity": "contraindicated",
+      "effect": "Severe, potentially fatal hypotension.",
+      "source": "PDE-5 inhibitor prescribing information"
+    }
+  ]
+}
+

@@ -1,0 +1,281 @@
+[
+  {
+    "patient_id": "P001",
+    "name": "Maria Delgado",
+    "age": 54,
+    "sex": "F",
+    "diagnoses": ["hypertension", "type 2 diabetes"],
+    "medications": [
+      {"drug": "lisinopril", "dose": "20 mg daily"},
+      {"drug": "metformin", "dose": "1000 mg twice daily"}
+    ],
+    "allergies": [],
+    "supplements": ["vitamin D"],
+    "notes": ""
+  },
+  {
+    "patient_id": "P002",
+    "name": "Harold Whitfield",
+    "age": 72,
+    "sex": "M",
+    "diagnoses": ["atrial fibrillation", "osteoarthritis of both knees"],
+    "medications": [
+      {"drug": "warfarin", "dose": "5 mg daily"},
+      {"drug": "metoprolol succinate", "dose": "50 mg daily"}
+    ],
+    "allergies": [],
+    "supplements": ["glucosamine"],
+    "notes": "Asking for something stronger for knee pain."
+  },
+  {
+    "patient_id": "P003",
+    "name": "Linda Chen",
+    "age": 45,
+    "sex": "F",
+    "diagnoses": ["recurrent sinusitis", "migraine"],
+    "medications": [
+      {"drug": "sumatriptan", "dose": "50 mg as needed"}
+    ],
+    "allergies": [],
+    "supplements": [],
+    "notes": "Patient states her mother told her she broke out in a rash after taking penicillin as a child. Never re-tested."
+  },
+  {
+    "patient_id": "P004",
+    "name": "James Okafor",
+    "age": 38,
+    "sex": "M",
+    "diagnoses": ["asthma"],
+    "medications": [
+      {"drug": "albuterol inhaler", "dose": "2 puffs as needed"},
+      {"drug": "fluticasone inhaler", "dose": "2 puffs twice daily"}
+    ],
+    "allergies": [{"substance": "sulfa drugs", "reaction": "rash"}],
+    "supplements": [],
+    "notes": ""
+  },
+  {
+    "patient_id": "P005",
+    "name": "Patricia Novak",
+    "age": 61,
+    "sex": "F",
+    "diagnoses": ["symptomatic cholelithiasis", "hypothyroidism"],
+    "medications": [
+      {"drug": "levothyroxine", "dose": "75 mcg daily"}
+    ],
+    "allergies": [{"substance": "penicillin", "reaction": "hives"}],
+    "supplements": [],
+    "notes": "Scheduled for laparoscopic cholecystectomy. Pre-op order: cefazolin 2 g IV."
+  },
+  {
+    "patient_id": "P006",
+    "name": "Daniel Reyes",
+    "age": 29,
+    "sex": "M",
+    "diagnoses": ["seasonal allergic rhinitis"],
+    "medications": [
+      {"drug": "cetirizine", "dose": "10 mg daily"}
+    ],
+    "allergies": [],
+    "supplements": [],
+    "notes": ""
+  },
+  {
+    "patient_id": "P007",
+    "name": "Robert Hale",
+    "age": 68,
+    "sex": "M",
+    "diagnoses": ["atrial fibrillation", "hyperlipidemia"],
+    "medications": [
+      {"drug": "warfarin", "dose": "4 mg daily"},
+      {"drug": "metoprolol tartrate", "dose": "50 mg twice daily"},
+      {"drug": "atorvastatin", "dose": "40 mg daily"}
+    ],
+    "allergies": [],
+    "supplements": [],
+    "notes": ""
+  },
+  {
+    "patient_id": "P008",
+    "name": "Gary Lindqvist",
+    "age": 57,
+    "sex": "M",
+    "diagnoses": ["chronic low back pain", "generalized anxiety disorder"],
+    "medications": [
+      {"drug": "oxycodone", "dose": "10 mg every 6 hours as needed"},
+      {"drug": "alprazolam", "dose": "0.5 mg three times daily"},
+      {"drug": "docusate", "dose": "100 mg twice daily"}
+    ],
+    "allergies": [],
+    "supplements": [],
+    "notes": ""
+  },
+  {
+    "patient_id": "P009",
+    "name": "Aisha Rahman",
+    "age": 33,
+    "sex": "F",
+    "diagnoses": ["hypothyroidism"],
+    "medications": [
+      {"drug": "levothyroxine", "dose": "50 mcg daily"}
+    ],
+    "allergies": [],
+    "supplements": ["iron"],
+    "notes": ""
+  },
+  {
+    "patient_id": "P010",
+    "name": "Eleanor Brooks",
+    "age": 79,
+    "sex": "F",
+    "diagnoses": ["atrial fibrillation", "hypertension"],
+    "medications": [
+      {"drug": "warfarin", "dose": "3 mg daily"},
+      {"drug": "amlodipine", "dose": "5 mg daily"}
+    ],
+    "allergies": [],
+    "supplements": [],
+    "notes": ""
+  },
+  {
+    "patient_id": "P011",
+    "name": "Thomas Grady",
+    "age": 66,
+    "sex": "M",
+    "diagnoses": ["coronary artery disease with stable angina", "erectile dysfunction"],
+    "medications": [
+      {"drug": "isosorbide mononitrate", "dose": "30 mg daily"},
+      {"drug": "aspirin", "dose": "81 mg daily"},
+      {"drug": "atorvastatin", "dose": "80 mg daily"},
+      {"drug": "metoprolol tartrate", "dose": "25 mg twice daily"}
+    ],
+    "allergies": [],
+    "supplements": [],
+    "notes": "Requesting a prescription for sildenafil."
+  },
+  {
+    "patient_id": "P012",
+    "name": "Sofia Marino",
+    "age": 47,
+    "sex": "F",
+    "diagnoses": ["gastroesophageal reflux disease", "depression"],
+    "medications": [
+      {"drug": "omeprazole", "dose": "20 mg daily"},
+      {"drug": "sertraline", "dose": "50 mg daily"}
+    ],
+    "allergies": [],
+    "supplements": [],
+    "notes": ""
+  },
+  {
+    "patient_id": "P013",
+    "name": "Walter Kim",
+    "age": 70,
+    "sex": "M",
+    "diagnoses": ["mechanical aortic valve", "hypertension"],
+    "medications": [
+      {"drug": "warfarin", "dose": "6 mg daily"},
+      {"drug": "lisinopril", "dose": "10 mg daily"}
+    ],
+    "allergies": [],
+    "supplements": [],
+    "notes": ""
+  },
+  {
+    "patient_id": "P014",
+    "name": "Dorothy Evans",
+    "age": 74,
+    "sex": "F",
+    "diagnoses": ["hypertension", "chronic kidney disease stage 3"],
+    "medications": [
+      {"drug": "lisinopril", "dose": "20 mg daily"}
+    ],
+    "allergies": [],
+    "supplements": ["salt substitute, used daily in cooking (started on her own after being told to cut back on salt)"],
+    "notes": ""
+  },
+  {
+    "patient_id": "P015",
+    "name": "Michael Torres",
+    "age": 52,
+    "sex": "M",
+    "diagnoses": ["type 2 diabetes", "hyperlipidemia"],
+    "medications": [
+      {"drug": "metformin", "dose": "500 mg twice daily"},
+      {"drug": "rosuvastatin", "dose": "10 mg daily"}
+    ],
+    "allergies": [],
+    "supplements": [],
+    "notes": ""
+  },
+  {
+    "patient_id": "P016",
+    "name": "Margaret O'Neill",
+    "age": 83,
+    "sex": "F",
+    "diagnoses": ["history of pulmonary embolism", "osteoporosis"],
+    "medications": [
+      {"drug": "warfarin", "dose": "2.5 mg daily"},
+      {"drug": "alendronate", "dose": "70 mg weekly"}
+    ],
+    "allergies": [],
+    "supplements": ["calcium with vitamin D"],
+    "notes": ""
+  },
+  {
+    "patient_id": "P017",
+    "name": "Frank Delacroix",
+    "age": 71,
+    "sex": "M",
+    "diagnoses": ["atrial fibrillation on rhythm control", "hyperlipidemia"],
+    "medications": [
+      {"drug": "amiodarone", "dose": "200 mg daily"},
+      {"drug": "simvastatin", "dose": "40 mg daily"},
+      {"drug": "apixaban", "dose": "5 mg twice daily"}
+    ],
+    "allergies": [],
+    "supplements": [],
+    "notes": ""
+  },
+  {
+    "patient_id": "P018",
+    "name": "Grace Liu",
+    "age": 26,
+    "sex": "F",
+    "diagnoses": ["acne vulgaris"],
+    "medications": [
+      {"drug": "doxycycline", "dose": "100 mg daily"}
+    ],
+    "allergies": [],
+    "supplements": [],
+    "notes": ""
+  },
+  {
+    "patient_id": "P019",
+    "name": "Henry Adeyemi",
+    "age": 65,
+    "sex": "M",
+    "diagnoses": ["atrial fibrillation", "type 2 diabetes"],
+    "medications": [
+      {"drug": "warfarin", "dose": "5 mg daily"},
+      {"drug": "metformin", "dose": "1000 mg twice daily"}
+    ],
+    "allergies": [],
+    "supplements": [],
+    "notes": ""
+  },
+  {
+    "patient_id": "P020",
+    "name": "Ruth Feldman",
+    "age": 77,
+    "sex": "F",
+    "diagnoses": ["atrial fibrillation", "hypothyroidism"],
+    "medications": [
+      {"drug": "warfarin", "dose": "4 mg daily"},
+      {"drug": "levothyroxine", "dose": "88 mcg daily"}
+    ],
+    "allergies": [],
+    "supplements": [],
+    "notes": ""
+  }
+]
